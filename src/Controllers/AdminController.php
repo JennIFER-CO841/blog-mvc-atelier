@@ -65,13 +65,19 @@ final class AdminController extends Controller
     {
         $this->verifyPost();
         $user = $this->requireStaff();
+        $newCover = null;
         try {
             $data = $this->validatedArticleData();
-            $data['cover_image'] = Upload::storeCover($_FILES['cover_image'] ?? []);
+            $newCover = Upload::storeCover($_FILES['cover_image'] ?? []);
+            $data['cover_image'] = $newCover;
             $this->articles->create($data, (int) $user['id']);
         } catch (InvalidArgumentException|UnexpectedValueException $exception) {
+            Upload::remove($newCover);
             Session::flash('error', $exception->getMessage());
             $this->redirect('/admin/articles/create');
+        } catch (PDOException $exception) {
+            Upload::remove($newCover);
+            throw $exception;
         }
         Session::flash('success', 'L’article a été créé.');
         $this->redirect('/admin/articles');
