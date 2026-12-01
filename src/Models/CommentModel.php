@@ -76,11 +76,15 @@ final class CommentModel extends Model
 
     public function countAll(): int
     {
-        return (int) $this->db->query('SELECT COUNT(*) FROM comments')->fetchColumn();
+        $statement = $this->db->prepare('SELECT COUNT(*) FROM comments');
+        $statement->execute();
+        return (int) $statement->fetchColumn();
     }
 
     public function countPending(): int
     {
-        return (int) $this->db->query("SELECT COUNT(*) FROM comments WHERE status = 'PENDING'")->fetchColumn();
+        $statement = $this->db->prepare('SELECT COUNT(*) FROM comments WHERE status = :status');
+        $statement->execute(['status' => 'PENDING']);
+        return (int) $statement->fetchColumn();
     }
 }

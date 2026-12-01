@@ -10,7 +10,9 @@ final class CategoryModel extends Model
 {
     public function all(): array
     {
-        return $this->db->query('SELECT id, name, slug, description FROM categories ORDER BY name ASC')->fetchAll();
+        $statement = $this->db->prepare('SELECT id, name, slug, description FROM categories ORDER BY name ASC');
+        $statement->execute();
+        return $statement->fetchAll();
     }
 
     public function findById(int $id): ?array
@@ -41,7 +43,9 @@ final class CategoryModel extends Model
 
     public function countAll(): int
     {
-        return (int) $this->db->query('SELECT COUNT(*) FROM categories')->fetchColumn();
+        $statement = $this->db->prepare('SELECT COUNT(*) FROM categories');
+        $statement->execute();
+        return (int) $statement->fetchColumn();
     }
 
     private function uniqueSlug(string $name, ?int $ignoreId): string

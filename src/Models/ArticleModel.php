@@ -59,14 +59,16 @@ final class ArticleModel extends Model
 
     public function allForAdmin(): array
     {
-        return $this->db->query(
+        $statement = $this->db->prepare(
             'SELECT a.id, a.title, a.slug, a.status, a.published_at, a.updated_at,
                     u.username AS author_name, c.name AS category_name
              FROM articles a
              LEFT JOIN users u ON u.id = a.author_id
              LEFT JOIN categories c ON c.id = a.category_id
-             ORDER BY a.updated_at DESC, a.id DESC'
-        )->fetchAll();
+               ORDER BY a.updated_at DESC, a.id DESC'
+           );
+        $statement->execute();
+        return $statement->fetchAll();
     }
 
     public function findForAdmin(int $id): ?array
@@ -128,7 +130,9 @@ final class ArticleModel extends Model
 
     public function countAll(): int
     {
-        return (int) $this->db->query('SELECT COUNT(*) FROM articles')->fetchColumn();
+        $statement = $this->db->prepare('SELECT COUNT(*) FROM articles');
+        $statement->execute();
+        return (int) $statement->fetchColumn();
     }
 
     private function publicFilters(?int $categoryId, string $search): array

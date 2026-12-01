@@ -58,9 +58,11 @@ final class UserModel extends Model
 
     public function all(): array
     {
-        return $this->db->query(
+        $statement = $this->db->prepare(
             'SELECT id, username, email, role, is_active, created_at FROM users ORDER BY created_at DESC, id DESC'
-        )->fetchAll();
+        );
+        $statement->execute();
+        return $statement->fetchAll();
     }
 
     public function updateRoleAndStatus(int $id, string $role, bool $isActive): void
@@ -77,12 +79,16 @@ final class UserModel extends Model
 
     public function countAll(): int
     {
-        return (int) $this->db->query('SELECT COUNT(*) FROM users')->fetchColumn();
+        $statement = $this->db->prepare('SELECT COUNT(*) FROM users');
+        $statement->execute();
+        return (int) $statement->fetchColumn();
     }
 
     public function countActiveAdmins(): int
     {
-        return (int) $this->db->query("SELECT COUNT(*) FROM users WHERE role = 'ADMIN' AND is_active = 1")->fetchColumn();
+        $statement = $this->db->prepare('SELECT COUNT(*) FROM users WHERE role = :role AND is_active = :is_active');
+        $statement->execute(['role' => 'ADMIN', 'is_active' => 1]);
+        return (int) $statement->fetchColumn();
     }
 
     public function emailOrUsernameInUse(string $email, string $username, ?int $exceptId = null): bool
