@@ -5,6 +5,7 @@ namespace Blog\Controllers;
 
 use Blog\Core\Controller;
 use Blog\Core\HttpException;
+use Blog\Core\MarkdownRenderer;
 use Blog\Core\Session;
 use Blog\Core\Upload;
 use UnexpectedValueException;
@@ -292,6 +293,9 @@ final class AdminController extends Controller
         if ($content === '') {
             throw new InvalidArgumentException('Le contenu de l’article est obligatoire.');
         }
+        if (strlen($content) > MarkdownRenderer::MAX_BYTES) {
+            throw new InvalidArgumentException('Le contenu de l’article ne doit pas dépasser 500 Ko.');
+        }
         if ($categoryId === false || (new CategoryModel())->findById((int) $categoryId) === null) {
             throw new InvalidArgumentException('Choisissez une catégorie existante.');
         }
@@ -302,7 +306,7 @@ final class AdminController extends Controller
             throw new InvalidArgumentException('L’extrait est limité à 5 000 caractères.');
         }
         if ($excerpt === '') {
-            $excerpt = substr(strip_tags($content), 0, 240);
+            $excerpt = substr(MarkdownRenderer::toPlainText($content), 0, 240);
         }
 
         $publishedAt = null;

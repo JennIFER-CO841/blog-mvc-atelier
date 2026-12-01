@@ -22,6 +22,7 @@ spl_autoload_register(static function (string $class): void {
 	}
 });
 
+require dirname(__DIR__) . '/vendor/autoload.php';
 require dirname(__DIR__) . '/src/Core/helpers.php';
 
 $scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));

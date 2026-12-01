@@ -31,7 +31,7 @@ final class Session
     public static function verifyCsrf(?string $token): void
     {
         if (!is_string($token) || !hash_equals(self::csrfToken(), $token)) {
-            throw new HttpException(419, 'Le formulaire a expiré. Rechargez la page et réessayez.');
+            throw new HttpException(403, 'Le formulaire a expiré. Rechargez la page et réessayez.');
         }
     }
 

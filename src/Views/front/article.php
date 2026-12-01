@@ -26,7 +26,7 @@ $user ??= current_user();
     <?php if (!empty($article['cover_image'])): ?>
         <figure class="article-cover"><img src="<?= e(asset($article['cover_image'])) ?>" alt="Illustration de l’article <?= e($article['title']) ?>"></figure>
     <?php endif; ?>
-    <div class="article-content"><?= nl2br(e($article['content'])) ?></div>
+    <div class="article-content"><?= \Blog\Core\MarkdownRenderer::toHtml((string) $article['content']) ?></div>
 </article>
 <section class="shell comments-section" id="comments">
     <div class="comments-heading"><div><p class="eyebrow">La conversation</p><h2>Commentaires <span><?= count($comments) ?></span></h2></div></div>
