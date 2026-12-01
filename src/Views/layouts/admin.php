@@ -2,6 +2,7 @@
 $content ??= '';
 $user = \Blog\Core\Session::user();
 $flashes = \Blog\Core\Session::consumeFlashes();
+$adminCssVersion = filemtime(dirname(__DIR__, 3) . '/public/assets/css/admin.css');
 ?>
 <!doctype html>
 <html lang="fr">
@@ -9,7 +10,7 @@ $flashes = \Blog\Core\Session::consumeFlashes();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title ?? 'Administration') ?> · Carnet du Web</title>
-    <link rel="stylesheet" href="<?= e(asset('css/admin.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/admin.css?v=' . $adminCssVersion)) ?>">
     <script defer src="<?= e(asset('js/app.js')) ?>"></script>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
