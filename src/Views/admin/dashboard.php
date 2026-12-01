@@ -1,6 +1,7 @@
 <?php
 $stats ??= ['articles' => 0, 'comments' => 0, 'pendingComments' => 0, 'users' => 0, 'categories' => 0];
 $pending ??= [];
+$dashboardUser = current_user() ?? ['role' => 'USER'];
 ?>
 <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
     <div><p class="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">Vue d’ensemble</p><h1 class="font-display text-3xl text-slate-950 sm:text-4xl">Tableau de bord</h1></div>
@@ -8,7 +9,10 @@ $pending ??= [];
 </div>
 <div class="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
     <?php foreach ([['Articles', $stats['articles'], '/admin/articles'], ['Commentaires', $stats['comments'], '/admin/comments'], ['À modérer', $stats['pendingComments'], '/admin/comments?status=PENDING'], ['Membres', $stats['users'], '/admin/users'], ['Catégories', $stats['categories'], '/admin/categories']] as [$label, $value, $path]): ?>
-        <a class="admin-stat-card group" href="<?= e(url($path)) ?>"><section class="flex h-full flex-col gap-3"><span class="text-sm font-medium text-slate-500 group-hover:text-emerald-800"><?= e($label) ?></span><strong class="font-display text-4xl font-normal text-slate-950"><?= (int) $value ?></strong></section></a>
+        <?php $canOpen = $path !== '/admin/users' || $dashboardUser['role'] === 'ADMIN'; ?>
+        <?php if ($canOpen): ?><a class="admin-stat-card group" href="<?= e(url($path)) ?>"><?php else: ?><div class="admin-stat-card"><?php endif; ?>
+            <section class="flex h-full flex-col gap-3"><span class="text-sm font-medium text-slate-500 <?= $canOpen ? 'group-hover:text-emerald-800' : '' ?>"><?= e($label) ?></span><strong class="font-display text-4xl font-normal text-slate-950"><?= (int) $value ?></strong></section>
+        <?php if ($canOpen): ?></a><?php else: ?></div><?php endif; ?>
     <?php endforeach; ?>
 </div>
 <div class="mb-4 flex flex-wrap items-end justify-between gap-3"><div><p class="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-slate-400">À traiter</p><h2 class="font-display text-2xl text-slate-950">Commentaires à modérer</h2></div><a class="text-sm font-semibold text-emerald-800 hover:text-emerald-950" href="<?= e(url('/admin/comments?status=PENDING')) ?>">Tout afficher <span aria-hidden="true">→</span></a></div>
