@@ -1,0 +1,12 @@
+{
+  "name": "carnet-du-web-blog-mvc",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./resources/css/admin.css -o ./public/assets/css/admin.css --minify",
+    "watch:css": "tailwindcss -i ./resources/css/admin.css -o ./public/assets/css/admin.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

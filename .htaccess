@@ -1,0 +1,9 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|database|src)(/|$) - [F,L,NC]
+    RewriteRule ^\. - [F,L]
+    RewriteRule ^public/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>

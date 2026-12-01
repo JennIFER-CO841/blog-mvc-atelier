@@ -1,0 +1,29 @@
+**/.env
+/.env.*
+!/.env.example
+
+# Local database credentials
+/config/database.php
+/config/database.local.php
+/config/*.local.php
+
+# Uploaded files are created at runtime and should not be committed
+/public/assets/uploads/*
+!/public/assets/uploads/.gitkeep
+!/public/assets/uploads/.htaccess
+
+# Dependencies and generated files
+/node_modules/
+/vendor/
+/var/cache/
+/var/log/
+/coverage/
+/.phpunit.cache/
+.phpunit.result.cache
+*.log
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
